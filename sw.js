@@ -4,7 +4,7 @@
  *       其余同源静态资源走 stale-while-revalidate（第二次秒开）。
  * 体积较大的 mediapipe / models（手势识别模型）不进缓存，避免占用几十 MB 空间。
  */
-const CACHE = 'xmas-wonderland-v1';
+const CACHE = 'xmas-wonderland-v3';
 const OFFLINE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -31,10 +31,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/mediapipe/') || url.pathname.includes('/models/')) return;
 
-  // 页面导航：先走网络，断网时回落到缓存
+  // 页面导航：永远走网络并绕过 HTTP 缓存，保证改完立刻生效；断网时才回落到缓存
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
