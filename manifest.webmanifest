@@ -1,0 +1,17 @@
+{
+  "name": "圣诞奇境 · 致你的圣诞来信",
+  "short_name": "圣诞奇境",
+  "description": "一封来自北极的圣诞祝福信，与一座实时渲染的 3D 圣诞奇境。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040812",
+  "theme_color": "#040812",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
