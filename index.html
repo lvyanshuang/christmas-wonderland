@@ -7,8 +7,8 @@
   <meta name="description" content="一封来自北极的圣诞祝福信，与一座电影级实时渲染的中文 3D 圣诞奇境：3D 极光穹顶、镜面冰湖、悬浮轨道画廊、冰晶许愿亭、极地列车与 12 种摄像头手势互动。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>圣诞奇境 — 致你的圣诞来信</title>
-  <script type="module" crossorigin src="./assets/index-B6N22Mgn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D1Wtn3__.css">
+  <script type="module" crossorigin src="./assets/index-BQVFTyEu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BdzPZXP7.css">
 </head>
 <body class="letter-open cinema-mode" data-mood="aurora">
   <div class="fallback-scene" aria-hidden="true">
@@ -99,7 +99,7 @@
               </svg>
             </div>
             <div class="envelope-address">
-              <strong>致 · 最亲爱的宝贝</strong>
+              <strong id="letter-to-envelope">致 · 最亲爱的宝贝</strong>
               <span>轻触火漆印 · 有一封信只写给你</span>
             </div>
           </div>
@@ -134,8 +134,8 @@
             <p class="letter-kicker">FOR MY DEAREST · CHRISTMAS 2026</p>
             <h2 id="letter-heading">圣诞快乐</h2>
             <svg class="letter-flourish" viewBox="0 0 240 18" aria-hidden="true"><path d="M6 11 C46 2 78 16 120 9 S196 2 234 10"/><path d="M112 9 l8 -6 l8 6 l-8 6 Z"/></svg>
-            <p class="letter-salutation">亲爱的宝贝：</p>
-            <div class="letter-body">
+            <p class="letter-salutation" id="letter-salutation">亲爱的宝贝：</p>
+            <div class="letter-body" id="letter-body">
               <p>又到圣诞节啦。今年我想认认真真地，给你写一封信。</p>
               <p>谢谢你一直在我身边。你笑起来真的特别好看，认真做事的样子很迷人，偶尔犯迷糊的时候，也可爱得让我没办法。</p>
               <p>你总是把温柔分给身边的每一个人，所以这一次换我来——把这个冬天的雪、星星和烟火，都悄悄攒起来，送给你。</p>
@@ -153,10 +153,11 @@
               </div>
             </div>
             <div class="letter-sign">
-              <span>永远爱你的我</span>
+              <span id="letter-from">永远爱你的我</span>
               <small>2026 · 圣诞夜</small>
             </div>
             <div class="letter-actions">
+              <button id="letter-edit" class="letter-edit" type="button">✎ 改写这封信 · 生成专属链接</button>
               <button id="letter-enter" class="letter-enter" type="button">
                 <span>牵着我，走进奇境</span>
                 <b aria-hidden="true">✦</b>
@@ -166,6 +167,43 @@
         </article>
       </div>
       <p class="letter-hint" aria-hidden="true"><i></i>轻触火漆印 · 拆开给你的圣诞信<i></i></p>
+    </section>
+
+    <!-- 专属信件编辑器：保存后可生成一条自带内容分享链接 -->
+    <section id="letter-editor" class="letter-editor glass" role="dialog" aria-modal="true" aria-labelledby="letter-editor-title" hidden>
+      <div class="panel-heading">
+        <div><p>NORTH POLE LETTER · 写一封专属的圣诞信</p><h2 id="letter-editor-title">改写这封信</h2></div>
+        <button id="letter-editor-close" class="close-button" type="button" aria-label="关闭信件编辑器">×</button>
+      </div>
+      <div class="letter-editor-body">
+        <label class="letter-field" for="editor-to"><span>收件人称呼</span>
+          <input id="editor-to" name="xl-to" type="text" maxlength="16" autocomplete="new-password" data-lpignore="true" placeholder="宝贝 / 亲爱的朋友 / 大家">
+        </label>
+        <label class="letter-field" for="editor-message"><span>信的内容（一行一段，最多 6 段）</span>
+          <textarea id="editor-message" name="xl-message" rows="6" maxlength="420" autocomplete="off" data-lpignore="true" placeholder="写下你想说的话，换行即分段"></textarea>
+        </label>
+        <div class="letter-field-row">
+          <label class="letter-field" for="editor-from"><span>署名</span>
+            <input id="editor-from-input" name="xl-from" type="text" maxlength="16" autocomplete="new-password" data-lpignore="true" placeholder="永远爱你的我">
+          </label>
+          <label class="letter-field" for="editor-subject"><span>信封上的一句话</span>
+            <input id="editor-subject" name="xl-subject" type="text" maxlength="24" autocomplete="new-password" data-lpignore="true" placeholder="有一封信只写给你">
+          </label>
+        </div>
+      </div>
+      <div class="letter-editor-actions">
+        <button id="editor-save" class="editor-primary" type="button">保存并生成分享链接</button>
+        <button id="editor-reset" class="editor-ghost" type="button">恢复原文</button>
+        <button id="editor-preview" class="editor-ghost" type="button">先看看效果</button>
+      </div>
+      <div id="editor-share" class="editor-share" hidden>
+        <p>这条链接打开就是这封信，直接发给朋友即可：</p>
+        <div class="editor-share-row">
+          <input id="editor-link" type="text" readonly>
+          <button id="editor-copy" type="button">复制链接</button>
+        </div>
+        <small>信件内容编码在链接地址里，不经过任何服务器，也不会公开你的原文。</small>
+      </div>
     </section>
 
     <!-- 写下专属圣诞心愿弹窗 -->
@@ -671,5 +709,15 @@
     <div id="sleigh-banner" class="sleigh-banner" aria-live="polite"></div>
     <div id="hud" aria-hidden="true"></div>
   </main>
+  <!-- 手机端触屏手势条（桌面端不显示） -->
+  <nav id="mobile-dock" class="mobile-dock" aria-label="手机快捷手势" hidden>
+    <button type="button" data-action="fireworks"><span>✦</span>烟花</button>
+    <button type="button" data-action="wish"><span>✧</span>心愿</button>
+    <button type="button" data-action="spell"><span>✺</span>秘术</button>
+    <button type="button" data-action="sleigh"><span>❄</span>雪橇</button>
+    <button type="button" data-action="mood"><span>☾</span>氛围</button>
+    <button type="button" data-action="camera"><span>✋</span>手势</button>
+  </nav>
+
 </body>
 </html>
