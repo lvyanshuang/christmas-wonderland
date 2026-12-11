@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="圣诞奇境">
   <title>圣诞奇境 — 致你的圣诞来信</title>
-  <script type="module" crossorigin src="./assets/index-CZ_N7jS8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DJx_E7VE.css">
+  <script type="module" crossorigin src="./assets/index-n2b2094c.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BjTx5SYd.css">
 </head>
 <body class="letter-open cinema-mode" data-mood="aurora">
   <div class="fallback-scene" aria-hidden="true">
@@ -196,6 +196,10 @@
             <input id="editor-subject" name="xl-subject" type="text" maxlength="24" autocomplete="new-password" data-lpignore="true" placeholder="有一封信只写给你">
           </label>
         </div>
+        <label class="letter-check" id="editor-photos-wrap" hidden>
+          <input id="editor-include-photos" type="checkbox" checked>
+          <span id="editor-photos-note">把已放的照片一起放进链接</span>
+        </label>
       </div>
       <div class="letter-editor-actions">
         <button id="editor-save" class="editor-primary" type="button">保存并生成分享链接</button>
@@ -209,7 +213,7 @@
           <button id="editor-copy" type="button">复制链接</button>
           <button id="editor-share-native" type="button" hidden>直接分享</button>
         </div>
-        <small>信件内容编码在链接地址里，不经过任何服务器，也不会公开你的原文。朋友打开这条链接后，把这页「添加到主屏幕」，以后点开就是这封信。</small>
+        <small>文字直接编码在链接里，不经过服务器；勾选照片时，照片会先压成小图上传到一个临时空间（随机地址，只有拿到完整链接的人能看到）。朋友打开这条链接后，把这页「添加到主屏幕」，以后点开就是这封信和这些照片。</small>
       </div>
     </section>
 
